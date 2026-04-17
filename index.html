@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graph Traversal Visualizer</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-layout">
+
+    <!-- Control Panel -->
+    <aside class="control-panel" aria-label="Algorithm controls">
+      <h1 class="app-title">Dijkstra Visualizer</h1>
+
+      <div class="selector-group">
+        <label for="source-select">Source Node</label>
+        <select id="source-select" aria-label="Source node"></select>
+
+        <label for="dest-select">Destination Node</label>
+        <select id="dest-select" aria-label="Destination node"></select>
+
+        <label for="faulty-select">Faulty Nodes <span class="label-hint">(Ctrl+click to multi-select)</span></label>
+        <select id="faulty-select" aria-label="Faulty nodes" multiple size="4"></select>
+
+        <div id="selector-error" class="error-message" role="alert" aria-live="polite"></div>
+      </div>
+
+      <div class="button-group">
+        <button id="btn-run"   type="button">Run</button>
+        <button id="btn-play"  type="button" disabled>Play</button>
+        <button id="btn-pause" type="button" disabled>Pause</button>
+        <button id="btn-step"  type="button" disabled>Step</button>
+        <button id="btn-reset" type="button" disabled>Reset</button>
+      </div>
+
+      <div class="speed-group">
+        <label for="speed-slider">Speed</label>
+        <input
+          id="speed-slider"
+          type="range"
+          min="0"
+          max="100"
+          value="50"
+          aria-label="Animation speed"
+        />
+        <span id="speed-display" class="speed-value">1050ms</span>
+      </div>
+
+      <div class="legend">
+        <div class="legend-title">Legend</div>
+        <div class="legend-items">
+          <div class="legend-item"><span class="legend-dot" style="background:#3b82f6"></span>Source</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#ec4899"></span>Destination</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#f59e0b"></span>Active</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#6366f1"></span>Visited</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#22c55e"></span>Shortest Path</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#94a3b8"></span>Unvisited</div>
+          <div class="legend-item"><span class="legend-dot" style="background:#ef4444"></span>Faulty / Blocked</div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- SVG Canvas -->
+    <main class="canvas-area" aria-label="Graph canvas">
+      <svg
+        id="graph-svg"
+        viewBox="0 0 820 620"
+        preserveAspectRatio="xMidYMid meet"
+        aria-label="Directed weighted graph"
+        role="img"
+      >
+        <defs>
+          <!-- Arrowhead marker for default edges -->
+          <marker
+            id="arrow-default"
+            markerWidth="8"
+            markerHeight="8"
+            refX="6"
+            refY="3"
+            orient="auto"
+          >
+            <path d="M0,0 L0,6 L8,3 z" fill="#94a3b8" />
+          </marker>
+
+          <!-- Arrowhead marker for relaxing edges -->
+          <marker
+            id="arrow-relaxing"
+            markerWidth="8"
+            markerHeight="8"
+            refX="6"
+            refY="3"
+            orient="auto"
+          >
+            <path d="M0,0 L0,6 L8,3 z" fill="#fb923c" />
+          </marker>
+
+          <!-- Arrowhead marker for path edges -->
+          <marker
+            id="arrow-path"
+            markerWidth="8"
+            markerHeight="8"
+            refX="6"
+            refY="3"
+            orient="auto"
+          >
+            <path d="M0,0 L0,6 L8,3 z" fill="#22c55e" />
+          </marker>
+        </defs>
+
+        <!-- Edges and nodes will be injected here by renderer.js -->
+        <g id="edges-layer"></g>
+        <g id="nodes-layer"></g>
+      </svg>
+    </main>
+
+    <!-- Result Panel -->
+    <section class="result-panel" aria-label="Algorithm result">
+      <h2 class="result-title">Shortest Path</h2>
+      <div id="result-path" class="result-path">Run the algorithm to see the path</div>
+      <div class="result-cost-row">
+        <span class="result-cost-label">Total cost:</span>
+        <span id="result-cost" class="result-cost-value">—</span>
+      </div>
+    </section>
+
+  </div>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
